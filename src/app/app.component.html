@@ -1,16 +1,112 @@
+<style>
+  button {
+    padding: 5px;
+  }
+</style>
+
 <h1>Hello Angular 19</h1>
-<h2>{{title.toUpperCase()}} {{"hello".toUpperCase()}}</h2>
-<h3>{{name}} {{10 === 10}}</h3>
+<h2>{{ title.toUpperCase() }} {{ "hello".toUpperCase() }}</h2>
+<h3 style="color: crimson">{{ name }} {{ 10 === 10 }}</h3>
 <!-- <h4>{{data3=40}}</h4> -->
 
 <app-login></app-login>
 <app-signup></app-signup>
 <app-profile></app-profile>
 
-
 <h1>Function Call on Button Click</h1>
 <button (click)="handleClick()">Click Me</button>
-<button (click)="sum(100,20)">Get Sum</button>
-
+<button (click)="sum(100, 20)">Get Sum</button>
 
 <app-counter></app-counter>
+
+<app-user></app-user>
+
+<h2>If Else | Control Flow</h2>
+@if (display) {
+  <div style="background-color: green; width: 200px; height: 200px"></div>
+}
+<button (click)="hide()">Hide</button>
+<button (click)="show()">Show</button>
+<button (click)="toggle()">Toggle</button>
+<button (click)="toggle()">{{ display ? "hide" : "show" }}</button>
+
+<!-- @if (val === 10) {
+  <div style="background-color: lightblue; width: 200px; height: 200px"></div>
+} -->
+<hr />
+@if (dispalyDiv) {
+  <div style="background-color: blue; width: 100px; height: 100px"></div>
+} @else {
+  <div style="background-color: brown; width: 100px; height: 100px"></div>
+}
+
+<h2>Switch Case in Angular 19</h2>
+<button (click)="handleColor('red')">Red</button>
+<button (click)="handleColor('blue')">Blue</button>
+<button (click)="handleColor('yellow')">Yellow</button>
+<button (click)="handleColor('green')">Green</button>
+
+@switch (color) {
+  @case ("red") {
+    <h4>Red Color</h4>
+  }
+  @case ("blue") {
+    <h4>Blue Color</h4>
+  }
+  @case ("yellow") {
+    <h4>Yellow Color</h4>
+  }
+  @case ("green") {
+    <h4>Green Color</h4>
+  }
+  @default {
+    <h4>No Color Matched</h4>
+  }
+}
+
+<h2>For Loop in Angular 19</h2>
+@for (user of users; track user) {
+  <p>{{ user }}</p>
+}
+<hr />
+@for (student of students; track student.name; let id = $index) {
+  <h3>
+    <span>{{ id + 1 }}</span> | <span>{{ student.name }}</span
+    >| <span>{{ student.age }}</span> | <span>{{ student.mail }}</span> |
+    <button (click)="getStuName(student.name)">Get Name</button>
+  </h3>
+}
+
+<h2>Events in Angular 19</h2>
+<button class="btn" name="login" (click)="handleEvent($event)">
+  Click on Button
+</button>
+<div
+  style="background-color: green; width: 100px; height: 100px"
+  (mouseenter)="handleEvent($event)"
+></div>
+
+<div
+  style="background-color: red; width: 100px; height: 100px"
+  (mouseleave)="handleEvent($event)"
+></div>
+
+<input
+  type="text"
+  name="user"
+  (input)="handleEvent($event)"
+  (focus)="handleEvent($event)"
+  (blur)="handleEvent($event)"
+/>
+
+<h2>Basics of Signal in Angular 19</h2>
+
+<h5>{{ age }}</h5>
+<h5>{{ count() }}</h5>
+<button (click)="updateValue('dec')">Decrement</button>
+<button (click)="updateValue('inc')">Increment</button>
+
+<h2>Types with Signals</h2>
+<h5>{{ data1() }}</h5>
+<button (click)="updateSignal()">Update</button>
+<h5>{{data2()}}</h5>

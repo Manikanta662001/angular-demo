@@ -13,6 +13,15 @@
 </div>
 
 <h1>Get and Set Input field value</h1>
-<h2>{{username}}</h2>
-<input type="text" placeholder="Enter user name" (input)="getUserName($event)"/>
-<button>Set User name</button>
+<h2>{{ username }}</h2>
+<input
+  type="text"
+  value="{{ username }}"
+  placeholder="Enter user name"
+  #userNameField
+  (input)="getUserName($event)"
+/>
+<button (click)="setUserName()">Set User name</button>
+<button (click)="getUserNameWithTemplate(userNameField.value)">
+  Get User name
+</button>

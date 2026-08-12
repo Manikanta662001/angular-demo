@@ -39,6 +39,10 @@ export class CounterComponent {
   }
 
   setUserName() {
-    this
+    this.username = "AK";
+  }
+
+  getUserNameWithTemplate(val: string) {
+    console.log('VAL:::', val)
   }
 }
